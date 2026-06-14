@@ -1,0 +1,80 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.drone.mapper.DroneMapper">
+
+    <resultMap id="DroneResultMap" type="com.example.drone.entity.Drone">
+        <id column="id" property="id"/>
+        <result column="model" property="model"/>
+        <result column="name" property="name"/>
+        <result column="max_altitude" property="maxAltitude"/>
+        <result column="max_speed" property="maxSpeed"/>
+        <result column="flight_duration" property="flightDuration"/>
+        <result column="status" property="status"/>
+        <result column="manufacturer" property="manufacturer"/>
+        <result column="category" property="category"/>
+        <result column="weight" property="weight"/>
+        <result column="payload" property="payload"/>
+        <result column="description" property="description"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="DroneResultMap">
+        SELECT * FROM drone ORDER BY created_at DESC
+    </select>
+
+    <select id="findById" parameterType="Long" resultMap="DroneResultMap">
+        SELECT * FROM drone WHERE id = #{id}
+    </select>
+
+    <select id="findByModel" parameterType="String" resultMap="DroneResultMap">
+        SELECT * FROM drone WHERE model = #{model}
+    </select>
+
+    <select id="findByStatus" parameterType="String" resultMap="DroneResultMap">
+        SELECT * FROM drone WHERE status = #{status} ORDER BY created_at DESC
+    </select>
+
+    <select id="search" parameterType="String" resultMap="DroneResultMap">
+        SELECT * FROM drone 
+        WHERE model LIKE CONCAT('%', #{keyword}, '%') 
+           OR name LIKE CONCAT('%', #{keyword}, '%') 
+           OR manufacturer LIKE CONCAT('%', #{keyword}, '%')
+        ORDER BY created_at DESC
+    </select>
+
+    <insert id="insert" parameterType="com.example.drone.entity.Drone">
+        INSERT INTO drone (model, name, max_altitude, max_speed, flight_duration, 
+                          status, manufacturer, category, weight, payload, description, created_at, updated_at)
+        VALUES (#{model}, #{name}, #{maxAltitude}, #{maxSpeed}, #{flightDuration}, 
+                #{status}, #{manufacturer}, #{category}, #{weight}, #{payload}, #{description}, 
+                CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+    </insert>
+
+    <update id="update" parameterType="com.example.drone.entity.Drone">
+        UPDATE drone
+        SET model = #{model},
+            name = #{name},
+            max_altitude = #{maxAltitude},
+            max_speed = #{maxSpeed},
+            flight_duration = #{flightDuration},
+            status = #{status},
+            manufacturer = #{manufacturer},
+            category = #{category},
+            weight = #{weight},
+            payload = #{payload},
+            description = #{description},
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="Long">
+        DELETE FROM drone WHERE id = #{id}
+    </delete>
+
+    <select id="count" resultType="Integer">
+        SELECT COUNT(*) FROM drone
+    </select>
+
+</mapper>

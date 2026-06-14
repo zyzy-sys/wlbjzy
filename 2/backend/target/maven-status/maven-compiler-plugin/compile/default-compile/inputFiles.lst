@@ -1,0 +1,17 @@
+C:\Users\admin\Documents\trae_projects\11111\backend\src\main\java\com\example\drone\entity\Drone.java
+C:\Users\admin\Documents\trae_projects\11111\backend\src\main\java\com\example\drone\interceptor\RequestLoggingInterceptor.java
+C:\Users\admin\Documents\trae_projects\11111\backend\src\main\java\com\example\drone\mapper\UserMapper.java
+C:\Users\admin\Documents\trae_projects\11111\backend\src\main\java\com\example\drone\config\DatabaseInitializer.java
+C:\Users\admin\Documents\trae_projects\11111\backend\src\main\java\com\example\drone\controller\UserController.java
+C:\Users\admin\Documents\trae_projects\11111\backend\src\main\java\com\example\drone\entity\User.java
+C:\Users\admin\Documents\trae_projects\11111\backend\src\main\java\com\example\drone\config\ShiroConfig.java
+C:\Users\admin\Documents\trae_projects\11111\backend\src\main\java\com\example\drone\controller\DroneController.java
+C:\Users\admin\Documents\trae_projects\11111\backend\src\main\java\com\example\drone\config\DataSourceConfig.java
+C:\Users\admin\Documents\trae_projects\11111\backend\src\main\java\com\example\drone\service\impl\DroneServiceImpl.java
+C:\Users\admin\Documents\trae_projects\11111\backend\src\main\java\com\example\drone\service\impl\UserServiceImpl.java
+C:\Users\admin\Documents\trae_projects\11111\backend\src\main\java\com\example\drone\service\UserService.java
+C:\Users\admin\Documents\trae_projects\11111\backend\src\main\java\com\example\drone\DroneManagementApplication.java
+C:\Users\admin\Documents\trae_projects\11111\backend\src\main\java\com\example\drone\config\WebMvcConfig.java
+C:\Users\admin\Documents\trae_projects\11111\backend\src\main\java\com\example\drone\config\GlobalExceptionHandler.java
+C:\Users\admin\Documents\trae_projects\11111\backend\src\main\java\com\example\drone\mapper\DroneMapper.java
+C:\Users\admin\Documents\trae_projects\11111\backend\src\main\java\com\example\drone\service\DroneService.java
